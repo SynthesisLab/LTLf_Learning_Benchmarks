@@ -104,7 +104,7 @@ def write_orderedsequence_formula(orderedsequence: list) -> dict:
     for a in orderedsequence[:-1]:
         output = output + a + " U ("
     output = output + orderedsequence[-1]
-    output = output + ")" * len(orderedsequence)
+    output = output + ")" * (len(orderedsequence) - 1)  # one per "U (" opened above
     return output
 
 def generate_positive_trace(orderedsequence: list, k: int, L: int, atomic_propositions: list) -> dict:

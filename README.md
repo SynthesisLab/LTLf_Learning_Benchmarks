@@ -98,3 +98,16 @@ We describe the content and source for each class of formulas/instances in these
 * [`Generating_Formulas`](./Generating_Formulas) includes scripts named `gen_X.py` which take some `X`-specific parameters and return a pair `(formula, atomic_propositions)`:
 	- `X = SingleCounter`, `X = DoubleCounter`, and `X = Nim` all come from the [finite-synthesis-datasets](https://github.com/whitemech/finite-synthesis-datasets) repository, itself combining benchmarks from various sources,
 	- `X = RandomConjunctsFromBasis` reproduces benchmarks from [Symbolic LTLf Synthesis](https://arxiv.org/abs/1705.08426), inspired by [Improved Automata Generation for Linear Temporal Logic](https://link.springer.com/chapter/10.1007/3-540-48683-6_23).
+
+## Corrections
+
+The `OrderedSequence` instances first released had one closing parenthesis too many in
+`generating_formula` and `smallest_known_formula` (for example `a1 U (a0))`), so the formulas
+did not parse. The generator `Generating_Instances/gen_orderedsequence.py` is fixed, and the
+2160 `OrderedSequence` files of the release asset are corrected: only those two fields
+changed, by removing the surplus parenthesis, and every corrected formula was checked to
+accept all positive traces and reject all negative ones.
+
+## License
+
+This repository is released under the [MIT License](./LICENSE).
