@@ -2,6 +2,8 @@
 
 This folder contains the generator, the format specification and the verification script of a benchmark for learning LTL formulas from positive and negative infinite traces. It follows the model of the LTLf benchmark of this repository, with the changes listed at the end of this file.
 
+The generated instances are available as the asset of the GitHub release [`ltl-v1.0`](https://github.com/SynthesisLab/LTLf_Learning_Benchmarks/releases/tag/ltl-v1.0) and archived on Zenodo: [doi:10.5281/zenodo.25283844](https://doi.org/10.5281/zenodo.25283844).
+
 ## Traces
 
 An infinite trace is given as a lasso `prefix . cycle^omega`. In an instance file, a trace is an object with two fields `prefix` and `cycle`, each mapping every atomic proposition to a list of 0/1 values. The cycle is not empty; the prefix may be empty.
