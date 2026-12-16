@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SynthesisLab/LTLf_Learning_Benchmarks/LTL/schema.json",
+  "title": "LTL learning instance (lasso traces), format 2.0",
+  "type": "object",
+  "required": [
+    "format_version", "name", "family", "trace_type", "atomic_propositions",
+    "positive_traces", "negative_traces", "number_positive_traces", "number_negative_traces",
+    "number_traces", "max_length_traces", "generating_formula", "generating_formula_size",
+    "trace_info", "generation"
+  ],
+  "properties": {
+    "format_version": {"const": "2.0"},
+    "name": {"type": "string", "description": "Instance name, unique within its family (no path)."},
+    "family": {"type": "string"},
+    "trace_type": {"const": "infinite"},
+    "atomic_propositions": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z][a-zA-Z0-9_]*$"}
+    },
+    "number_atomic_propositions": {"type": "integer", "minimum": 1},
+    "positive_traces": {"type": "array", "items": {"$ref": "#/$defs/lasso"}},
+    "negative_traces": {"type": "array", "items": {"$ref": "#/$defs/lasso"}},
+    "number_positive_traces": {"type": "integer", "minimum": 0},
+    "number_negative_traces": {"type": "integer", "minimum": 0},
+    "number_traces": {"type": "integer", "minimum": 0},
+    "max_length_traces": {"type": "integer", "minimum": 1, "maximum": 64,
+      "description": "Largest |prefix| + |cycle| over all traces (canonical forms)."},
+    "generating_formula": {"type": ["string", "null"],
+      "description": "Fully parenthesised formula in the common syntax (README, Formula syntax), or null."},
+    "generating_formula_size": {"type": ["integer", "null"], "minimum": 1},
+    "best_known": {
+      "type": ["object", "null"],
+      "required": ["formula", "size", "source"],
+      "properties": {
+        "formula": {"type": "string"},
+        "size": {"type": "integer", "minimum": 1},
+        "source": {"type": "string"}
+      }
+    },
+    "smallest_known_formula": {"type": ["string", "null"],
+      "description": "Deprecated alias of best_known.formula, kept for tools that read format 1."},
+    "trace_info": {
+      "type": "object",
+      "required": ["positive", "negative"],
+      "properties": {
+        "positive": {"type": "array", "items": {"$ref": "#/$defs/info"}},
+        "negative": {"type": "array", "items": {"$ref": "#/$defs/info"}}
+      }
+    },
+    "trivial_separator": {"type": ["string", "null"]},
+    "generation": {
+      "type": "object",
+      "required": ["generator", "family_parameters", "length", "number_of_traces", "seed", "spot_version"],
+      "properties": {
+        "generator": {"type": "string"},
+        "family_parameters": {"type": "object"},
+        "length": {"type": "integer"},
+        "number_of_traces": {"type": "integer"},
+        "min_cycle": {"type": "integer"},
+        "seed": {"type": "integer"},
+        "spot_version": {"type": "string"},
+        "source": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "valuation": {
+      "type": "object",
+      "additionalProperties": {"type": "array", "items": {"enum": [0, 1]}}
+    },
+    "lasso": {
+      "type": "object",
+      "required": ["prefix", "cycle"],
+      "properties": {
+        "prefix": {"$ref": "#/$defs/valuation"},
+        "cycle": {"$ref": "#/$defs/valuation"}
+      },
+      "additionalProperties": false
+    },
+    "info": {
+      "type": "object",
+      "required": ["shape", "guided"],
+      "properties": {
+        "shape": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2,
+          "description": "Shape (p, q) drawn before canonicalisation."},
+        "guided": {"type": "boolean"}
+      }
+    }
+  }
+}

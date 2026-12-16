@@ -99,6 +99,10 @@ We describe the content and source for each class of formulas/instances in these
 	- `X = SingleCounter`, `X = DoubleCounter`, and `X = Nim` all come from the [finite-synthesis-datasets](https://github.com/whitemech/finite-synthesis-datasets) repository, itself combining benchmarks from various sources,
 	- `X = RandomConjunctsFromBasis` reproduces benchmarks from [Symbolic LTLf Synthesis](https://arxiv.org/abs/1705.08426), inspired by [Improved Automata Generation for Linear Temporal Logic](https://link.springer.com/chapter/10.1007/3-540-48683-6_23).
 
+## LTL on infinite traces
+
+The folder [`LTL/`](LTL/) contains a benchmark for learning LTL formulas from infinite (lasso-shaped) traces, built on the same model, with its own format specification (version 2.0), generator and verification script. See [`LTL/README.md`](LTL/README.md).
+
 ## Corrections
 
 The `OrderedSequence` instances first released had one closing parenthesis too many in

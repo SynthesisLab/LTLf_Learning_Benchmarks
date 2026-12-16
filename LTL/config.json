@@ -1,0 +1,15 @@
+{
+  "format_version": "2.0",
+  "lengths": [16, 32, 64],
+  "numbers_of_traces": [5, 20, 100],
+  "min_cycle": 1,
+  "families": {
+    "DwyerPatterns": {"seeds": [1, 2, 3]},
+    "RecurrencePatterns": {"seeds": [1, 2, 3]},
+    "RandomConjunctsFromBasis": {"n_conjuncts": [2, 3, 4], "n_ap": [3, 5], "seeds": [1, 2, 3]},
+    "RandomRecurrenceCombinations": {"n_atoms": [2, 3, 4], "n_ap": [3, 5], "seeds": [1, 2, 3]},
+    "OrderedSequence": {"k": [3, 5], "n_ap": [3, 5], "seeds": [1, 2, 3]},
+    "RecurrentOrderedSequence": {"k": [3, 5], "n_ap": [3, 5], "seeds": [1, 2, 3]},
+    "Hamming": {"n_ap": [3, 5], "delta": [1, 2], "seeds": [1, 2, 3]}
+  }
+}
